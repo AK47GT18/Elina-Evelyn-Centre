@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check } from "lucide-react";
 import HomeHero from "@/components/HomeHero";
 import FaqSection from "@/components/FaqSection";
 import ReviewsSlider from "@/components/ReviewsSlider";
@@ -173,7 +173,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 text-gold text-xs uppercase tracking-[0.2em] font-semibold">
-                <Sparkles className="w-4 h-4" />
+                <CalendarCheck className="w-4 h-4" />
                 <span>The Experience</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
