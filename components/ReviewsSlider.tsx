@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
@@ -30,6 +30,15 @@ const reviews = [
 
 export default function ReviewsSlider() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setIndex((current) => (current + 1) % reviews.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [paused]);
 
   const prev = () =>
     setIndex((current) => (current - 1 + reviews.length) % reviews.length);
@@ -86,7 +95,11 @@ export default function ReviewsSlider() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div
+            className="lg:col-span-7"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
             <div className="p-8 sm:p-10 rounded-3xl bg-ivory border border-sand shadow-sm min-h-[260px] flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
